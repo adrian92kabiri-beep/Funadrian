@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تست شخصیت حرفه‌ای</title>
+<style>
+body {
+font-family: 'Arial', sans-serif;
+background: #f0f8ff;
+color: #333;
+display: flex;
+justify-content: center;
+align-items: center;
+height: 100vh;
+margin: 0;
+}
+
+.container {
+background: #fff;
+padding: 20px;
+border-radius: 15px;
+box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+width: 90%;
+max-width: 400px;
+text-align: center;
+}
+
+button {
+padding: 10px 20px;
+margin-top: 15px;
+border: none;
+border-radius: 8px;
+background: #00aaff;
+color: white;
+font-size: 16px;
+cursor: pointer;
+}
+
+button:hover {
+background: #0077aa;
+}
+
+.hidden {
+display: none;
+}
+
+img {
+width: 100%;
+border-radius: 15px;
+margin-top: 15px;
+}
+
+.share-btn {
+display: inline-block;
+margin-top: 10px;
+padding: 8px 15px;
+background: #25D366;
+color: white;
+border-radius: 8px;
+text-decoration: none;
+font-size: 14px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>تست شخصیت سرگرمی 😎</h1>
+<div id="quiz">
+<p id="question"></p>
+<div id="answers"></div>
+</div>
+<div id="result" class="hidden"></div>
+</div>
+
+<script>
+const questions = [
+{question: "به کدام فعالیت علاقه داری؟", answers: ["مطالعه 📚", "ورزش 🏃‍♂️", "سرگرمی 🎮", "موسیقی 🎵", "سفر ✈️"]},
+{question: "در جمع دوست داری؟", answers: ["صحبت کنم 🗣️", "گوش کنم 👂", "سرگرم باشم 🤹‍♂️", "خنده و شوخی 😂", "هدایت گروه 👑"]},
+{question: "اگر تعطیلات داشته باشی؟", answers: ["خانه بمانم 🏡", "سفر کنم ✈️", "با دوستان وقت بگذرانم 👫", "ورزش کنم 💪", "فیلم ببینم 🎬"]},
+{question: "به چه نوع فیلم علاقه داری؟", answers: ["درام 🎭", "اکشن 🔥", "کمدی 😄", "ترسناک 👻", "علمی-تخیلی 🚀"]},
+{question: "در مورد تصمیم گیری؟", answers: ["سریع و جسورانه ⚡", "آهسته و فکر شده 🤔", "با دوستان مشورت میکنم 👥", "احساسی 💖", "منطقی 🧠"]}
+];
+
+let current = 0;
+let score = [0,0,0,0,0];
+
+const questionEl = document.getElementById('question');
+const answersEl = document.getElementById('answers');
+const resultEl = document.getElementById('result');
+
+const personalities = [
+{ text:"عاشق آرامش و مطالعه 📖", img:"book.jpg" },
+{ text:"فعال و ورزشکار 💪", img:"sport.jpg" },
+{ text:"سرگرم و اجتماعی 😄", img:"fun.jpg" },
+{ text:"هنری و خلاق 🎨", img:"art.jpg" },
+{ text:"ماجراجو و کاوشگر 🧭", img:"travel.jpg" }
+];
+
+function loadQuestion() {
+    questionEl.textContent = questions[current].question;
+    answersEl.innerHTML = '';
+
+    questions[current].answers.forEach((ans, index) => {
+        const btn = document.createElement('button');
+        btn.textContent = ans;
+        btn.onclick = () => {
+            score[index]++;
+            nextQuestion();
+        };
+        answersEl.appendChild(btn);
+    });
+}
+
+function nextQuestion() {
+    current++;
+    if(current < questions.length){
+        loadQuestion();
+    } else {
+        showResult();
+    }
+}
+
+function showResult() {
+    questionEl.classList.add('hidden');
+    answersEl.classList.add('hidden');
+
+    const maxScore = Math.max(...score);
+    const index = score.indexOf(maxScore);
+
+    resultEl.innerHTML = `
+        <p>نتیجه شما: ${personalities[index].text}</p>
+        <img src="${personalities[index].img}" alt="نتیجه شخصیت">
+        <a class="share-btn" href="https://wa.me/?text=نتیجه تست من: ${personalities[index].text}" target="_blank">اشتراک‌گذاری در واتس‌اپ</a>
+    `;
+    resultEl.classList.remove('hidden');
+}
+
+loadQuestion();
+</script>
+</body>
+</html>
